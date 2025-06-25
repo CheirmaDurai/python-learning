@@ -28,3 +28,23 @@ class Employee():
         for i in data:
             print(f"{i['employee_name']}\t\t\t\t\t{i['email_id']}\t\t\t\t\t{i['salary']}")
     
+    def update(self, name: str, email_id: str, salary):
+        data = {
+            'employee_name': name,
+            'email_id': email_id,
+            'salary': salary
+        }
+        return self.db.upsert('employees', data, ['email_id'])
+    
+    def update_employee(self):
+        name = input("Employee Email name:")
+        email_id = input("Employee Email Address:")
+        salary = input("Employee Salary:")
+        affected_rows = self.update(name, email_id, salary)
+        return affected_rows
+    
+    def delete_employee(self):
+        email_id = input("Employee Email Address:")
+        query = 'DELETE FROM employees WHERE email_id = :email_id'
+        affected_rows = self.db.delete(query, {'email_id': email_id})
+        return affected_rows

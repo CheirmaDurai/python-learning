@@ -13,9 +13,9 @@ while(user_input := input(menu)) != '5':
     elif user_input == '2':
         employee.view_employees()
     elif user_input == '3':
-        pass
+        employee.update_employee()
     elif user_input == '4':
-        pass
+        employee.delete_employee()
     else:
         print('Invalid option provided, please try again')
 

@@ -4,7 +4,6 @@ class Database():
     def __init__(self):
         self.connect_sqlite()
         self.set_cursor()
-        
 
     def connect_sqlite(self):
         self.conn = sqlite3.connect("test.db")
@@ -63,9 +62,10 @@ class Database():
                             CREATE TABLE IF NOT EXISTS "employees" (
                                 "employee_id" INTEGER NOT NULL,
                                 "employee_name" TEXT,
-                                "email_id" TEXT DEFAULT NULL UNIQUE,
+                                "email_id" TEXT NOT NULL,
                                 "salary" TEXT,
-                                PRIMARY KEY("employee_id" AUTOINCREMENT)
+                                PRIMARY KEY("employee_id" AUTOINCREMENT),
+                                CONSTRAINT uq_email_id UNIQUE(email_id)
                             );
                             ''')
 
@@ -78,8 +78,25 @@ class Database():
         self.commit()
         inserted_id = self.cursor.lastrowid
         return inserted_id
+    
+    def upsert(self, table_name: str, data: dict, unique_columns: list, constraint: str = None):
+        columns = list(data.keys())
+        column_names = ', '.join(columns)
+        named_params = ', '.join(f":{i}" for i in columns)
+        set_columns = ', '.join(f"{i}=excluded.{i}" for i in columns if i not in unique_columns)
+        query = f"INSERT INTO {table_name} ({column_names}) VALUES ({named_params}) ON CONFLICT ({', '.join(unique_columns)}) DO UPDATE SET {set_columns};"
+        self.execute(query, data)
+        self.commit()
+        affected_rows = self.cursor.rowcount
+        #inserted_id = self.cursor.lastrowid
+        return affected_rows
 
     def fetch_all(self, query: str, params: dict = None):
         params = params or {}
         self.execute(query, params)
         return self.cursor.fetchall()
+    
+    def delete(self, query: str, params: dict):
+        self.execute(query, params)
+        affected_rows = self.cursor.rowcount
+        return affected_rows
