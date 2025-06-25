@@ -79,6 +79,15 @@ class Database():
         inserted_id = self.cursor.lastrowid
         return inserted_id
     
+    def update(self, table_name: str, data: dict, where_columns: list):
+        columns = list(data.keys())
+        set_columns = ', '.join(f"{i}=:{i}" for i in columns if i not in where_columns)
+        where_clause = 'AND '.join(f"{i}=:{i}" for i in where_columns)
+        query = f"UPDATE {table_name} SET {set_columns} WHERE {where_clause};"
+        self.execute(query, data)
+        self.commit()
+        return self.cursor.rowcount
+    
     def upsert(self, table_name: str, data: dict, unique_columns: list, constraint: str = None):
         columns = list(data.keys())
         column_names = ', '.join(columns)

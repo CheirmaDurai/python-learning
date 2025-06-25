@@ -34,7 +34,8 @@ class Employee():
             'email_id': email_id,
             'salary': salary
         }
-        return self.db.upsert('employees', data, ['email_id'])
+        #return self.db.upsert('employees', data, ['email_id'])
+        return self.db.update('employees', data, ['email_id'])
     
     def update_employee(self):
         name = input("Employee Email name:")
