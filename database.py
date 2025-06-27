@@ -68,6 +68,25 @@ class Database():
                                 CONSTRAINT uq_email_id UNIQUE(email_id)
                             );
                             ''')
+            
+            self.conn.execute('''
+                            CREATE TABLE IF NOT EXISTS "skills" (
+                                "id" INTEGER NOT NULL,
+                                "name" TEXT,
+                                "created_at" TEXT NOT NULL,
+                                PRIMARY KEY("id" AUTOINCREMENT)
+                            );
+                            ''')
+            
+            self.conn.execute('''
+                            CREATE TABLE IF NOT EXISTS "employee_skills" (
+                                "id" INTEGER NOT NULL,
+                                "employee_id" INTEGER,
+                                "skill_id" INTEGER,
+                                "used_at" TEXT,
+                                PRIMARY KEY("id")
+                            );
+                            ''')
 
     def insert(self, table_name: str, data: dict):
         columns = list(data.keys())

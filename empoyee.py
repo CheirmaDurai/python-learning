@@ -24,9 +24,9 @@ class Employee():
     
     def view_employees(self):
         data = self.get_employees()
-        print("Employee Name\t\t\t\tEmail Address\t\t\t\t\tSalary")
+        print("Employee Id\tEmployee Name\t\t\t\tEmail Address\t\t\t\t\tSalary")
         for i in data:
-            print(f"{i['employee_name']}\t\t\t\t\t{i['email_id']}\t\t\t\t\t{i['salary']}")
+            print(f"{i['employee_id']}\t\t{i['employee_name']}\t\t\t\t\t{i['email_id']}\t\t\t\t\t{i['salary']}")
     
     def update(self, name: str, email_id: str, salary):
         data = {
