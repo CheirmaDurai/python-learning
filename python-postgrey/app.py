@@ -1,11 +1,22 @@
 import sys
+import logging
+
 from database import Database
 from empoyee import Employee
 from skill import Skill
 from employee_skill import EmployeeSkill
 
-database = Database()
+logging.basicConfig(
+    filename="app.log",
+    level=logging.DEBUG,  # Change to INFO, WARNING, ERROR, or CRITICAL as needed
+    format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
+    datefmt="%Y-%m-%d %H:%M:%S"
+)
+logger = logging.getLogger('python-postgrey')
+
+database = Database(logger)
 database.create_tables()
+database.commit()
 
 employee = Employee(database)
 skill = Skill(database)
@@ -27,15 +38,19 @@ menu = """---- Menu ------------
 Enter your choice:"""
 while(user_input := input(menu)) != '12':
     if user_input == "1":
-        employee.add_employee()
+        row = employee.add_employee()
+        print(f"Created employee: {row}")
     elif user_input == '2':
         employee.view_employees()
     elif user_input == '3':
-        employee.update_employee()
+        affected_rows = employee.update_employee()
+        print(f"Number of rows updated: {affected_rows}")
     elif user_input == '4':
-        employee.delete_employee()
+        affected_rows = employee.delete_employee()
+        print(f"Number of rows deleted: {affected_rows}")
     elif user_input == '5':
-        skill.add_skill()
+        row = skill.add_skill()
+        print(f"Created skill: {row}")
     elif user_input == '6':
         skill.view_skills()
     elif user_input == '7':
@@ -51,5 +66,4 @@ while(user_input := input(menu)) != '12':
     else:
         print('Invalid option provided, please try again')
 
-database.commit()
 print("Done")

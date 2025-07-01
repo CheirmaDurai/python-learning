@@ -16,16 +16,16 @@ class EmployeeSkill():
     def add_employee_skill(self):
         employee_id = input("Employee Id:")
         skill_id = input("Skill Id:")
-        used_at = input("Used datetime(dd-mm-yyyy):")
+        used_at = input("Used datetime(dd-mm-yyyy H:M:S):")
         return self.create(employee_id=employee_id, skill_id=skill_id, used_at=used_at)
 
     def get_employee_skills(self, employee_id=None):
         query = """SELECT e.employee_name, s.name as skill_name, es.used_at FROM employee_skills as es
                 JOIN employees as e ON e.employee_id = es.employee_id
-				JOIN skills as s ON s.id = es.skill_id
+                JOIN skills as s ON s.id = es.skill_id
         """
         if employee_id:
-            query += " WHERE es.employee_id = :employee_id"
+            query += " WHERE es.employee_id = %(employee_id)s"
         
         return self.db.fetch_all(query, {'employee_id': employee_id})
     
@@ -45,6 +45,6 @@ class EmployeeSkill():
     def delete_employee_skill(self):
         employee_id = input("Employee Id:")
         skill_id = input("Skill Id:")
-        query = 'DELETE FROM employee_skills WHERE employee_id = :employee_id AND skill_id = :skill_id'
+        query = 'DELETE FROM employee_skills WHERE employee_id = %(employee_id)s AND skill_id = %(skill_id)s'
         affected_rows = self.db.delete(query, {'employee_id': employee_id, 'skill_id': skill_id})
         return affected_rows

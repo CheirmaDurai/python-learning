@@ -28,6 +28,6 @@ class Skill():
     
     def delete_skill(self):
         name = input("Skill name:")
-        query = 'DELETE FROM skills WHERE name = :name'
+        query = 'DELETE FROM skills WHERE name = %(name)s'
         affected_rows = self.db.delete(query, {'name': name})
         return affected_rows
