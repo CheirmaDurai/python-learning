@@ -1,5 +1,6 @@
 import psycopg2
 import psycopg2.extras
+import os
 
 class Database():
     def __init__(self, logger):
@@ -8,12 +9,13 @@ class Database():
         self.set_cursor()
 
     def connect_postgres(self):
+        print()
         self.conn = psycopg2.connect(
-            host="localhost",
-            database="employee_management",
-            user="durai",
-            password="durai@123",
-            port=5432,  # Optional; default PostgreSQL port
+            host=os.environ.get('DB_HOST'),
+            database=os.environ.get('DB_NAME'),
+            user=os.environ.get('DB_USER'),
+            password=os.environ.get('DB_PASSWORD'),
+            port=os.environ.get('DB_PORT'),  # Optional; default PostgreSQL port
             cursor_factory = psycopg2.extras.RealDictCursor
         )
     

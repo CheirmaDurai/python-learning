@@ -1,5 +1,6 @@
-import sys
 import logging
+from dotenv import load_dotenv
+load_dotenv()
 
 from database import Database
 from empoyee import Employee
