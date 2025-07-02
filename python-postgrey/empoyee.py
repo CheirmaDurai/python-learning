@@ -19,14 +19,20 @@ class Employee():
         return self.create(name, email_id, salary)
 
     def get_employees(self):
-        query = "SELECT * FROM employees;"
+        query = """
+            SELECT e.*, RANK() OVER(ORDER BY e.salary DESC) as rank_salary, RANK() OVER(ORDER BY count(es.skill_id) DESC) as rank_skill
+            FROM employees e
+            JOIN employee_skills es ON es.employee_id = e.employee_id
+            GROUP BY e.employee_id
+            ORDER BY e.employee_id ASC;
+        """
         return self.db.fetch_all(query)
     
     def view_employees(self):
         data = self.get_employees()
-        print("Employee Id\tEmployee Name\t\t\t\tEmail Address\t\t\t\t\tSalary")
+        print("Employee Id\tEmployee Name\t\tEmail Address\t\tSalary\t\tSalary Rank\t\tSkill Rank")
         for i in data:
-            print(f"{i['employee_id']}\t\t{i['employee_name']}\t\t\t\t\t{i['email_id']}\t\t\t\t\t{i['salary']}")
+            print(f"{i['employee_id']}\t\t{i['employee_name']}\t\t\t{i['email_id']}\t\t{i['salary']}\t\t{i['rank_salary']}\t\t\t{i['rank_skill']}")
     
     def update(self, name: str, email_id: str, salary):
         data = {
