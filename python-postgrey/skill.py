@@ -24,11 +24,27 @@ class Skill():
         query = "SELECT * FROM skills ORDER BY id;"
         return self.db.fetch_all(query)
     
+    def get_top_skills(self):
+        query = """
+            select distinct on(s.skill_category) skill_category, s."name", count(es.skill_id) as skill_count
+            from skills s
+            join employee_skills es on es.skill_id  = s.id 
+            group by s.skill_category, s."name"
+            order by s.skill_category, skill_count desc;
+        """
+        return self.db.fetch_all(query)
+    
     def view_skills(self):
         data = self.get_skills()
         print("Skill Id\tCategory Name\tSkill Name\t\t\t\tCreated Datetime")
         for i in data:
             print(f"{i['id']}\t\t{i['skill_category']}\t\t{i['name']}\t\t\t\t{i['created_at']}")
+        
+        print("\n\n=======================Category-wise Top Skills=====================")
+        data = self.get_top_skills()
+        print("Category Name\tSkill Name\tEmployee Count")
+        for i in data:
+            print(f"{i['skill_category']}\t\t{i['name']}\t\t{i['skill_count']}")
     
     def delete_skill(self):
         name = input("Skill name:")
