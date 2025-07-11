@@ -74,6 +74,7 @@ class Database():
                             "email_id" varchar(255) NOT NULL,
                             "salary" decimal,
                             "department" emp_departments DEFAULT 'Others',
+                            "date_of_birth" date DEFAULT NULL,
                             CONSTRAINT uq_email_id UNIQUE(email_id)
                         );
                         ''')
