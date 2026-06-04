@@ -1,4 +1,4 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 
 app = Flask(__name__, static_folder='assets', static_url_path='/public')
 
@@ -32,5 +32,17 @@ def enquiry():
         print(enquiry_data)
     
     return render_template('enquiry.html', data = enquiry_data)
+
+@app.route('/company', methods=['GET'])
+def company():
+    data = {
+        "company": "Tech Solutions Inc.",
+        "employees": [
+            {"name": "Durai", "age": 30, "position": "Software Engineer"},
+            {"name": "Alice", "age": 28, "position": "Data Scientist"},
+            {"name": "Bob", "age": 35, "position": "Project Manager"}
+        ]
+    }
+    return jsonify(data)
 
 app.run(debug=True)
