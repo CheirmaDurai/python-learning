@@ -4,7 +4,15 @@ app = Flask(__name__, static_folder='assets', static_url_path='/public')
 
 @app.route('/')
 def index():
-    return render_template('index.html')
+    name = "Durai"
+    age = 30
+    if "name" in request.args:
+        name = request.args.get('name')
+    
+    if "age" in request.args:
+        age = request.args.get('age')
+    
+    return render_template('index.html', name=name, age=age)
 
 @app.route('/about')
 def about():
