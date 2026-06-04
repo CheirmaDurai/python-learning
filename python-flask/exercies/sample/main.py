@@ -1,6 +1,7 @@
-from flask import Flask, render_template, request, jsonify
+from flask import Flask, flash, render_template, request, jsonify
 
 app = Flask(__name__, static_folder='assets', static_url_path='/public')
+app.secret_key = "secret-key"
 
 @app.route('/')
 def index():
@@ -29,7 +30,7 @@ def enquiry():
         enquiry_data['name'] = request.form.get('name')
         enquiry_data['email'] = request.form.get('email')
         enquiry_data['message'] = request.form.get('message')
-        print(enquiry_data)
+        flash("Enquiry submitted successfully!", "success")
     
     return render_template('enquiry.html', data = enquiry_data)
 

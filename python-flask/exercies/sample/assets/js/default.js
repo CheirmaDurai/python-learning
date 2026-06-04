@@ -1,1 +1,7 @@
-console.log("Hello, World!");
+setTimeout(function () {
+    const flash = document.getElementById('flash-message');
+
+    if (flash) {
+        flash.style.display = 'none';
+    }
+}, 3000);
