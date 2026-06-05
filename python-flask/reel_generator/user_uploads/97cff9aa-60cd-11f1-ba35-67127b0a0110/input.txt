@@ -1,0 +1,6 @@
+file 'IMG_0002.jpg'
+duration 1
+file 'professional-courier-receipt.jpeg'
+duration 1
+file 'YSH - Infra.drawio.png'
+duration 1
